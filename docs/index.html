@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RoleTTS AI Voice Generator Examples</title>
+    <meta
+      name="description"
+      content="Practical RoleTTS examples for AI text to speech, voice design, voice cloning preparation, and talking avatar production."
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #171717;
+        --muted: #5c626b;
+        --line: #d7dde5;
+        --paper: #f8f6f0;
+        --panel: #ffffff;
+        --accent: #b43148;
+        --accent-2: #1f6f78;
+        --code: #20242a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+        line-height: 1.55;
+      }
+
+      a {
+        color: var(--accent-2);
+        text-decoration-thickness: 0.08em;
+        text-underline-offset: 0.18em;
+      }
+
+      header {
+        border-bottom: 1px solid var(--line);
+        background: #fffdf8;
+      }
+
+      .wrap {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 18px 0;
+      }
+
+      .brand {
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+        font-size: 14px;
+      }
+
+      .hero {
+        padding: 64px 0 46px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+        gap: 44px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        color: var(--accent);
+        font-weight: 800;
+        text-transform: uppercase;
+        font-size: 13px;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 760px;
+        font-size: clamp(40px, 7vw, 76px);
+        line-height: 0.96;
+        letter-spacing: 0;
+      }
+
+      .lead {
+        max-width: 690px;
+        margin: 22px 0 0;
+        color: var(--muted);
+        font-size: 18px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 0 16px;
+        border: 1px solid var(--ink);
+        border-radius: 7px;
+        background: var(--ink);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .button.secondary {
+        background: transparent;
+        color: var(--ink);
+      }
+
+      .voice-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 22px;
+        box-shadow: 0 18px 45px rgba(23, 23, 23, 0.08);
+      }
+
+      .wave {
+        display: grid;
+        grid-template-columns: repeat(28, 1fr);
+        gap: 4px;
+        height: 118px;
+        align-items: center;
+        margin: 16px 0 20px;
+      }
+
+      .wave span {
+        display: block;
+        min-height: 12px;
+        border-radius: 5px;
+        background: var(--accent);
+      }
+
+      .wave span:nth-child(3n) {
+        background: var(--accent-2);
+      }
+
+      .wave span:nth-child(4n) {
+        background: #e2a63b;
+      }
+
+      .meta {
+        display: grid;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      main {
+        padding: 42px 0 70px;
+      }
+
+      section {
+        padding: 34px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      h2 {
+        margin: 0 0 14px;
+        font-size: 28px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 20px;
+      }
+
+      .item {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 18px;
+      }
+
+      .item h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+
+      .item p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      pre {
+        overflow: auto;
+        border-radius: 8px;
+        padding: 18px;
+        background: var(--code);
+        color: #f7f0df;
+        font-size: 14px;
+      }
+
+      .links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 22px;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 28px 0;
+        color: var(--muted);
+      }
+
+      @media (max-width: 800px) {
+        .hero,
+        .grid,
+        .links {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          padding-top: 42px;
+        }
+
+        .nav {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav class="nav" aria-label="Primary">
+          <div class="brand">RoleTTS Examples</div>
+          <div class="nav-links">
+            <a href="https://roletts.com">RoleTTS</a>
+            <a href="https://roletts.com/ai-text-to-speech">Text to Speech</a>
+            <a href="https://roletts.com/ai-voice-design">Voice Design</a>
+            <a href="https://roletts.com/voices">Voices</a>
+          </div>
+        </nav>
+        <div class="hero">
+          <div>
+            <p class="eyebrow">AI voice workflow examples</p>
+            <h1>Design clearer AI voice prompts and scripts.</h1>
+            <p class="lead">
+              A small reference kit for creators using RoleTTS to generate
+              text to speech, direct character voices, prepare talking avatar
+              scripts, and keep reusable voice styles consistent.
+            </p>
+            <div class="actions">
+              <a class="button" href="https://roletts.com">Open RoleTTS</a>
+              <a
+                class="button secondary"
+                href="https://roletts.com/ai-text-to-speech"
+                >Try AI Text to Speech</a
+              >
+            </div>
+          </div>
+          <aside class="voice-card" aria-label="Voice direction example">
+            <strong>Sample voice direction</strong>
+            <div class="wave" aria-hidden="true">
+              <span style="height: 34%"></span><span style="height: 52%"></span
+              ><span style="height: 78%"></span><span style="height: 48%"></span
+              ><span style="height: 68%"></span><span style="height: 88%"></span
+              ><span style="height: 55%"></span><span style="height: 39%"></span
+              ><span style="height: 70%"></span><span style="height: 94%"></span
+              ><span style="height: 62%"></span><span style="height: 42%"></span
+              ><span style="height: 80%"></span><span style="height: 58%"></span
+              ><span style="height: 45%"></span><span style="height: 76%"></span
+              ><span style="height: 92%"></span><span style="height: 53%"></span
+              ><span style="height: 36%"></span><span style="height: 67%"></span
+              ><span style="height: 84%"></span><span style="height: 60%"></span
+              ><span style="height: 44%"></span><span style="height: 71%"></span
+              ><span style="height: 90%"></span><span style="height: 49%"></span
+              ><span style="height: 63%"></span><span style="height: 37%"></span>
+            </div>
+            <div class="meta">
+              <span>Warm creator voice</span>
+              <span>Medium pace with clear pronunciation</span>
+              <span>Friendly, useful, low-hype delivery</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section>
+        <h2>What is included</h2>
+        <div class="grid">
+          <article class="item">
+            <h3>Text to speech examples</h3>
+            <p>
+              Script patterns for creator videos, tutorials, game dialogue, and
+              product walkthroughs.
+            </p>
+          </article>
+          <article class="item">
+            <h3>Voice design prompts</h3>
+            <p>
+              Character briefs that describe tone, pace, emotion, texture, and
+              delivery style.
+            </p>
+          </article>
+          <article class="item">
+            <h3>Avatar production notes</h3>
+            <p>
+              Short, face-friendly writing patterns for voice-first talking
+              avatar videos.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>Prompt example</h2>
+        <pre><code>Create a friendly product presenter voice with calm confidence,
+medium pace, practical delivery, and crisp technical terms.
+Avoid hype and keep the voice useful.
+
+Sample line:
+Choose a voice, test one paragraph, and save the result when it
+matches the tone of your project.</code></pre>
+      </section>
+
+      <section>
+        <h2>Useful RoleTTS pages</h2>
+        <div class="links">
+          <a href="https://roletts.com">RoleTTS AI voice workspace</a>
+          <a href="https://roletts.com/ai-text-to-speech"
+            >AI Text to Speech</a
+          >
+          <a href="https://roletts.com/ai-voice-design">AI Voice Design</a>
+          <a href="https://roletts.com/ai-voice-clone">AI Voice Clone</a>
+          <a href="https://roletts.com/ai-voice-library">AI Voice Library</a>
+          <a href="https://roletts.com/ai-girl-voice">AI Girl Voice</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        These examples are for authorized and responsible AI voice workflows.
+      </div>
+    </footer>
+  </body>
+</html>

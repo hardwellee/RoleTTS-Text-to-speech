@@ -1,0 +1,34 @@
+{
+  "project": "RoleTTS AI Voice Design Prompt Examples",
+  "website": "https://roletts.com/ai-voice-design",
+  "prompts": [
+    {
+      "id": "bright-girl-character",
+      "title": "Bright girl character voice",
+      "brief": "Create a realistic AI girl voice: bright, youthful but not childish, clean pronunciation, lightly playful energy, warm emotion, and natural pacing for creator intros, character dialogue, and short video narration.",
+      "sample_text": "Hey, welcome back. I found a voice style that feels bright, natural, and perfect for this character.",
+      "tags": ["ai girl voice", "character", "creator"]
+    },
+    {
+      "id": "calm-documentary-narrator",
+      "title": "Calm documentary narrator",
+      "brief": "Create a calm narrator voice with measured pacing, grounded emotion, mature tone, clean consonants, and subtle warmth. The voice should feel reliable and observant rather than dramatic.",
+      "sample_text": "Every city keeps a second rhythm beneath the noise, and sometimes the quiet details tell the better story.",
+      "tags": ["narration", "documentary", "warm"]
+    },
+    {
+      "id": "friendly-product-guide",
+      "title": "Friendly product guide",
+      "brief": "Create a helpful product guide voice with clear pronunciation, relaxed confidence, friendly pacing, and light emphasis on action words. Avoid sales pressure and keep the tone practical.",
+      "sample_text": "Choose a voice, test one paragraph, and save the result when it matches the tone of your project.",
+      "tags": ["product demo", "tutorial", "voiceover"]
+    },
+    {
+      "id": "cinematic-villain",
+      "title": "Cinematic villain",
+      "brief": "Create a cinematic villain voice with a low register, controlled pace, quiet intensity, precise diction, and restrained emotion. The voice should feel intelligent, dangerous, and calm.",
+      "sample_text": "You mistook silence for mercy. That was your first mistake.",
+      "tags": ["character", "cinematic", "game"]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "project": "RoleTTS AI Text to Speech Workflow Examples",
+  "website": "https://roletts.com/ai-text-to-speech",
+  "examples": [
+    {
+      "id": "creator-video-intro",
+      "use_case": "Short-form creator video",
+      "voice_direction": "Warm creator voice, medium pace, friendly confidence, clear pronunciation, light smile in the delivery.",
+      "script": "Today we are turning a simple idea into a finished voiceover. Start with a short script, choose a voice that fits the audience, and test one paragraph before generating the full audio.",
+      "settings": {
+        "pace": "medium",
+        "emotion": "friendly",
+        "language": "English",
+        "output_goal": "social video narration"
+      }
+    },
+    {
+      "id": "game-character-dialogue",
+      "use_case": "Game character dialogue",
+      "voice_direction": "Young fantasy guide, curious energy, expressive but controlled, soft emphasis on mysterious words.",
+      "script": "Stay close. The forest changes its path when the moon gets quiet. If you hear bells, do not answer them.",
+      "settings": {
+        "pace": "medium slow",
+        "emotion": "curious",
+        "language": "English",
+        "output_goal": "character dialogue"
+      }
+    },
+    {
+      "id": "product-demo-narration",
+      "use_case": "Product demo",
+      "voice_direction": "Clear product narrator, calm and direct, low hype, steady pacing, crisp technical terms.",
+      "script": "Upload your script, choose a voice, and generate a preview. Once the delivery feels natural, export the final audio and reuse the same voice in your next walkthrough.",
+      "settings": {
+        "pace": "medium",
+        "emotion": "calm",
+        "language": "English",
+        "output_goal": "software walkthrough"
+      }
+    },
+    {
+      "id": "lesson-explainer",
+      "use_case": "Educational explainer",
+      "voice_direction": "Patient teacher voice, warm tone, slightly slower pace, clear pauses between ideas.",
+      "script": "A good voiceover is easier to follow when each sentence has one job. Explain the idea, pause, then move to the next step.",
+      "settings": {
+        "pace": "slow medium",
+        "emotion": "supportive",
+        "language": "English",
+        "output_goal": "online lesson"
+      }
+    }
+  ]
+}
